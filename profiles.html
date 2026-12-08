@@ -98,6 +98,7 @@
 							var body = document.getElementById('profile-content-body');
 							body.innerHTML = marked.parse(markdown);
 							addHeadingIds(body);
+							markIdTables(body);
 							markBrand(body);
 						})
 						.catch(function(err) {
@@ -116,6 +117,15 @@
 						var id = used[slug] ? slug + '-' + used[slug] : slug;
 						used[slug] = (used[slug] || 0) + 1;
 						heading.id = id;
+					});
+				}
+
+				// Conformance tables start with an ID column. Mark them so
+				// the stylesheet keeps each requirement ID on one line.
+				function markIdTables(body) {
+					body.querySelectorAll('table').forEach(function(table) {
+						var first = table.querySelector('th');
+						if (first && first.textContent.trim() === 'ID') table.classList.add('id-table');
 					});
 				}
 

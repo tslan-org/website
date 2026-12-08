@@ -2192,6 +2192,12 @@ input, select, textarea {
 		margin-top: 1.5em;
 	}
 
+		/* Requirement IDs stay on one line */
+		#profile-content .id-table th:first-child,
+		#profile-content .id-table td:first-child {
+			white-space: nowrap;
+		}
+
 	#profile-nav {
 		display: flex;
 		justify-content: center;
