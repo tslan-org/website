@@ -2049,6 +2049,16 @@ input, select, textarea {
 				background: url("../../images/nav-tslan-hover.svg") center / 100% 100% no-repeat;
 			}
 
+			#nav > ul > li > a.icon-verified:before {
+				content: '\00a0';
+				background: url("../../images/nav-verified.svg") center / 100% 100% no-repeat;
+			}
+
+			#nav > ul > li.active > a.icon-verified:before,
+			#nav > ul > li:hover > a.icon-verified:before {
+				background: url("../../images/nav-verified-hover.svg") center / 100% 100% no-repeat;
+			}
+
 	.dropotron {
 		text-align: left;
 		border: solid 1px #292e42;
